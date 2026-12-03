@@ -1,0 +1,1936 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155eef">
+  <title>원형석 | 회계·세무 포트폴리오</title>
+
+  <style>
+    :root {
+      --blue: #155eef;
+      --blue-dark: #1249bd;
+      --blue-soft: #eef4ff;
+      --ink: #172b4d;
+      --muted: #66758c;
+      --line: #e3eaf5;
+      --surface: #f7faff;
+      --shadow: 0 18px 50px rgba(26,71,145,.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: white;
+      font-family: "Pretendard", "Noto Sans KR",
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 850;
+      font-size: 1.1rem;
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: .93rem;
+      font-weight: 650;
+      color: #52627b;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 92px 0 82px;
+      background: linear-gradient(135deg,#f4f8ff,#fff 72%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(2.5rem,6vw,4.7rem);
+      line-height: 1.13;
+      letter-spacing: -.065em;
+    }
+
+    h1 span { color: var(--blue); }
+
+    .hero-copy {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 0 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 750;
+      border: 1px solid var(--blue);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--blue);
+    }
+
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-outline {
+      color: var(--blue);
+      background: white;
+    }
+
+    .profile-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-mark {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--blue);
+      font-size: 1.8rem;
+      font-weight: 850;
+      margin-bottom: 20px;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 5px;
+      font-size: 1.35rem;
+    }
+
+    .profile-card .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .profile-fact {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: .9rem;
+    }
+
+    .profile-fact span:first-child { color: var(--muted); }
+
+    section { padding: 82px 0; }
+    section.alt { background: var(--surface); }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .08em;
+    }
+
+    h2.section-title {
+      margin: 8px 0 10px;
+      font-size: clamp(1.8rem,4vw,2.5rem);
+      letter-spacing: -.05em;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .info-card,
+    .activity-card,
+    .value-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    /* 세무사 사무실 일러스트 */
+
+    .scene-motion {
+      position: relative;
+      min-width: 0;
+      min-height: 390px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #dce7fb;
+      border-radius: 22px;
+      background: linear-gradient(145deg,#f4f8ff,#eaf1ff);
+      box-shadow:
+        0 20px 48px rgba(27,72,148,.12),
+        inset 0 1px 0 rgba(255,255,255,.95);
+
+      --float-y: 0px;
+      --scroll-y: 0px;
+      --pointer-x: 0px;
+      --pointer-y: 0px;
+      --tilt: 0deg;
+
+      transform:
+        translate3d(
+          var(--pointer-x),
+          calc(var(--float-y) + var(--scroll-y) + var(--pointer-y)),
+          0
+        )
+        rotate(var(--tilt));
+
+      transform-origin: center center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .scene-motion-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 20px 18px;
+    }
+
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #c8d8f5;
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: rgba(255,255,255,.88);
+      color: #31527f;
+      font-size: .8rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .motion-toggle:hover:not(:disabled) {
+      background: white;
+      border-color: #8eafe8;
+    }
+
+    .motion-toggle:disabled {
+      cursor: not-allowed;
+      opacity: .65;
+    }
+
+    .scene-motion::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -70px;
+      top: -82px;
+      border-radius: 50%;
+      background: #d9e6ff;
+      z-index: -1;
+    }
+
+    .scene-motion::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      left: -65px;
+      bottom: -75px;
+      border-radius: 50%;
+      background: #dce9ff;
+      z-index: -1;
+    }
+
+    .scene-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 330px;
+    }
+
+    .scene-caption {
+      margin: 0;
+      padding: 0 24px 23px;
+      color: #536783;
+      font-size: .9rem;
+    }
+
+    .scene-caption strong { color: var(--blue-dark); }
+
+    .info-card h3,
+    .activity-card h3,
+    .value-card h3 {
+      margin: 0 0 9px;
+      font-size: 1.08rem;
+    }
+
+    .info-card p,
+    .activity-card p,
+    .value-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 18px;
+    }
+
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .activity-number {
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 850;
+      margin-bottom: 12px;
+    }
+
+    .activity-card p { flex: 1; }
+
+    .detail-btn {
+      margin-top: 18px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--blue);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .detail-btn:hover { text-decoration: underline; }
+
+    .timeline {
+      border-left: 2px solid #cbdcff;
+      margin: 10px 0 0 9px;
+      padding-left: 25px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 26px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid white;
+      box-shadow: 0 0 0 1px #cbdcff;
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+    }
+
+    .value-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .contact-panel {
+      padding: 38px;
+      border-radius: 22px;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-panel h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem,4vw,2.2rem);
+    }
+
+    .contact-panel p {
+      margin: 0;
+      color: #dce8ff;
+    }
+
+    .contact-panel .btn {
+      background: white;
+      color: var(--blue);
+      border-color: white;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 25px 0;
+      color: #7b8799;
+      font-size: .83rem;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(13,31,62,.55);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(560px,100%);
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.2);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal h3 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+
+    .modal p,
+    .modal li { color: var(--muted); }
+
+    .modal ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .close-modal {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 9px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #8bb2ff;
+      outline-offset: 3px;
+    }
+
+    /* 모바일 */
+
+    @media (max-width:760px) {
+      .container {
+        width: min(100% - 34px,600px);
+      }
+
+      .nav { min-height: 64px; }
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 16px 22px 20px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .hero { padding: 60px 0 54px; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .profile-card { max-width: 480px; }
+
+      section { padding: 62px 0; }
+
+      .about-layout { grid-template-columns: 1fr; }
+
+      .about-grid,
+      .activity-grid,
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-motion { min-height: 0; }
+      .scene-art { min-height: 0; }
+
+      .contact-panel {
+        padding: 28px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    /* 터치 기기에서는 마우스 추적을 하지 않음 */
+
+    @media (hover:none), (pointer:coarse) {
+      .scene-motion {
+        transform:
+          translate3d(
+            0,
+            calc(var(--float-y) + var(--scroll-y)),
+            0
+          );
+      }
+    }
+
+    /* 운영체제의 움직임 줄이기 설정 존중 */
+
+    @media (prefers-reduced-motion:reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+      }
+
+      .scene-motion { will-change: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">HYUNGSEOK.</a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      메뉴 ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">소개</a>
+      <a href="#activities">주요 활동</a>
+      <a href="#experience">활동 기간</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 메인 소개 -->
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">ACCOUNTING · TAX PORTFOLIO</div>
+
+        <h1>
+          숫자를 정확하게,<br>
+          <span>세무를 신뢰 있게.</span>
+        </h1>
+
+        <p class="hero-copy">
+          안녕하세요. 가톨릭대학교 회계학과에 재학 중인 원형석입니다.
+          회계와 세법에 대한 배움을 실무 경험으로 연결하며,
+          납세자의 상황을 정확하게 이해하고 신뢰받는 세무 전문가를 목표로 성장하고 있습니다.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#activities">
+            활동 살펴보기 →
+          </a>
+          <a class="btn btn-outline" href="#contact">
+            연락하기
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="profile-mark">원</div>
+        <h2>원형석</h2>
+        <p class="sub">Accounting Student · Aspiring Tax Accountant</p>
+
+        <div class="profile-fact">
+          <span>소속</span><strong>가톨릭대학교</strong>
+        </div>
+        <div class="profile-fact">
+          <span>전공</span><strong>회계학과</strong>
+        </div>
+        <div class="profile-fact">
+          <span>희망 직무</span><strong>세무사</strong>
+        </div>
+        <div class="profile-fact">
+          <span>실무 경험</span><strong>세무사 사무소 신고 보조</strong>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- 소개 -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">ABOUT ME</div>
+        <h2 class="section-title">회계 지식을 실무 역량으로</h2>
+        <p class="section-desc">
+          기본에 충실한 태도와 꼼꼼한 확인 습관을 바탕으로
+          세무 분야의 전문성을 쌓고 있습니다.
+        </p>
+      </div>
+
+      <div class="about-layout">
+
+        <div class="about-grid">
+
+          <article class="info-card">
+            <h3>저를 소개합니다</h3>
+            <p>
+              회계학을 전공하며 재무회계와 세법의 원리를 공부하고 있습니다.
+              수업에서 배운 내용을 실제 신고 업무의 흐름과 연결해 이해하는 데
+              관심이 많습니다. 맡은 업무를 정확히 처리하고, 모르는 부분은
+              확인하고 질문하는 책임감 있는 자세를 중요하게 생각합니다.
+            </p>
+            <div class="tag-row">
+              <span class="tag">꼼꼼함</span>
+              <span class="tag">책임감</span>
+              <span class="tag">꾸준한 학습</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>진로 목표</h3>
+            <p>
+              장기적으로 세무사 자격을 취득해 개인과 기업의 세무 문제를
+              정확하고 이해하기 쉽게 돕는 전문가가 되고 싶습니다.
+              다양한 신고 사례를 접하며 세법 적용 능력과 실무 감각을
+              차근차근 키워 나가겠습니다.
+            </p>
+            <div class="tag-row">
+              <span class="tag">세무사</span>
+              <span class="tag">세무 신고</span>
+              <span class="tag">세법 전문성</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 세무사 사무실 일러스트 -->
+
+        <div
+          class="scene-motion"
+          id="taxOfficeScene"
+          aria-label="세무사 사무실을 표현한 일러스트">
+
+          <svg
+            class="scene-art"
+            viewBox="0 0 620 430"
+            role="img"
+            aria-labelledby="sceneTitle sceneDesc"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <title id="sceneTitle">세무 업무 데스크 일러스트</title>
+            <desc id="sceneDesc">
+              계산기, 거래처 서류철, 세금 신고서, 컴퓨터와 숫자 차트,
+              업무를 보는 캐릭터가 있는 세무 사무실 책상입니다.
+            </desc>
+
+            <defs>
+              <linearGradient id="deskTop" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#dce8ff"/>
+              </linearGradient>
+
+              <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#1b3e7d"/>
+                <stop offset="1" stop-color="#0d2550"/>
+              </linearGradient>
+
+              <linearGradient id="folder" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#4f86f7"/>
+                <stop offset="1" stop-color="#155eef"/>
+              </linearGradient>
+
+              <filter
+                id="softShadow"
+                x="-30%"
+                y="-30%"
+                width="160%"
+                height="170%">
+
+                <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+                <feOffset dy="8"/>
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope=".16"/>
+                </feComponentTransfer>
+                <feMerge>
+                  <feMergeNode/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- 배경과 차트 -->
+
+            <rect
+              x="34" y="34" width="552" height="348"
+              rx="24" fill="#e7efff"/>
+
+            <rect
+              x="62" y="55" width="150" height="92"
+              rx="12" fill="#fff"
+              stroke="#c8d8f5" stroke-width="2"/>
+
+            <text
+              x="79" y="78"
+              fill="#155eef"
+              font-size="11"
+              font-weight="800">
+              TAX SUMMARY
+            </text>
+
+            <path
+              d="M80 125V96 M80 125H194"
+              stroke="#a9bddf"
+              stroke-width="2"/>
+
+            <path
+              d="M88 116L111 105L132 111L157 88L184 96"
+              fill="none"
+              stroke="#155eef"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+            <circle cx="157" cy="88" r="4" fill="#155eef"/>
+
+            <!-- 컴퓨터 -->
+
+            <g filter="url(#softShadow)">
+              <rect
+                x="232" y="58" width="244" height="160"
+                rx="13" fill="#203b68"/>
+
+              <rect
+                x="242" y="68" width="224" height="139"
+                rx="7" fill="url(#screen)"/>
+
+              <rect
+                x="255" y="81" width="88" height="9"
+                rx="4" fill="#8db5ff"/>
+
+              <rect
+                x="255" y="99" width="194" height="1.5"
+                fill="#5275aa"/>
+
+              <rect
+                x="255" y="111" width="58" height="76"
+                rx="5" fill="#234a87"/>
+
+              <path
+                d="M265 174V151H276V174
+                   M283 174V137H294V174
+                   M301 174V126H312V174"
+                fill="#68a0ff"/>
+
+              <rect
+                x="322" y="111" width="127" height="31"
+                rx="5" fill="#294f8d"/>
+
+              <path
+                d="M333 132L350 123L365 128L381 117L398 122L414 112L438 119"
+                fill="none"
+                stroke="#a7c8ff"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+              <rect
+                x="322" y="151" width="127" height="36"
+                rx="5" fill="#294f8d"/>
+
+              <path
+                d="M334 163H434 M334 173H412"
+                stroke="#779bd0"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+              <path
+                d="M338 218V236H370V218"
+                fill="#48658e"/>
+
+              <path
+                d="M320 237H388L400 246H308Z"
+                fill="#7189ae"/>
+            </g>
+
+            <!-- 사무실 캐릭터 -->
+
+            <g filter="url(#softShadow)">
+              <path
+                d="M493 180Q495 149 522 149Q550 149 552 181L547 218H499Z"
+                fill="#155eef"/>
+
+              <circle cx="523" cy="135" r="27" fill="#f2c9a5"/>
+
+              <path
+                d="M497 132Q497 103 524 104Q549 105 550 130Q538 119 523 120Q509 120 497 132Z"
+                fill="#243c61"/>
+
+              <circle cx="514" cy="137" r="2.5" fill="#243c61"/>
+              <circle cx="533" cy="137" r="2.5" fill="#243c61"/>
+
+              <path
+                d="M517 148Q523 153 530 148"
+                fill="none"
+                stroke="#b56c63"
+                stroke-width="2"
+                stroke-linecap="round"/>
+
+              <path
+                d="M502 183L482 208L466 197"
+                fill="none"
+                stroke="#f2c9a5"
+                stroke-width="10"
+                stroke-linecap="round"/>
+
+              <path
+                d="M543 183L562 203"
+                fill="none"
+                stroke="#f2c9a5"
+                stroke-width="10"
+                stroke-linecap="round"/>
+
+              <path
+                d="M512 218L507 245M535 218L541 245"
+                stroke="#243c61"
+                stroke-width="11"
+                stroke-linecap="round"/>
+            </g>
+
+            <!-- 책상 -->
+
+            <path
+              d="M70 267Q70 251 87 251H539Q556 251 556 267V284H70Z"
+              fill="url(#deskTop)"
+              stroke="#c2d3f0"
+              stroke-width="2"
+              filter="url(#softShadow)"/>
+
+            <path
+              d="M96 284V354H118V284M505 284V354H527V284"
+              fill="#b8cbed"/>
+
+            <!-- 거래처 파일철 -->
+
+            <g filter="url(#softShadow)">
+              <path
+                d="M83 202H142L151 214V270H83Z"
+                fill="url(#folder)"/>
+
+              <path
+                d="M83 202V192H130L142 202"
+                fill="#78a5ff"/>
+
+              <rect
+                x="94" y="225" width="44" height="24"
+                rx="4" fill="#dce8ff"/>
+
+              <text
+                x="116" y="241"
+                text-anchor="middle"
+                font-size="10"
+                font-weight="800"
+                fill="#155eef">
+                거래처
+              </text>
+
+              <path
+                d="M153 211H203V270H153Z"
+                fill="#fff"
+                stroke="#a9c1e8"
+                stroke-width="2"/>
+
+              <path
+                d="M153 211H203V222H153Z"
+                fill="#155eef"/>
+
+              <path
+                d="M165 237H191M165 246H191M165 255H185"
+                stroke="#9bb0d2"
+                stroke-width="3"
+                stroke-linecap="round"/>
+            </g>
+
+            <!-- 세금 신고서 -->
+
+            <g transform="rotate(-7 245 315)" filter="url(#softShadow)">
+              <rect
+                x="192" y="282" width="116" height="91"
+                rx="6" fill="#fff"
+                stroke="#c8d8f0"
+                stroke-width="2"/>
+
+              <text
+                x="204" y="299"
+                fill="#155eef"
+                font-size="10"
+                font-weight="900">
+                세금 신고서
+              </text>
+
+              <path
+                d="M204 309H295
+                   M204 320H295
+                   M204 331H295
+                   M204 342H295"
+                stroke="#d4deed"
+                stroke-width="2"/>
+
+              <rect
+                x="204" y="350" width="24" height="12"
+                rx="3" fill="#eaf1ff"/>
+
+              <text
+                x="216" y="359"
+                text-anchor="middle"
+                fill="#155eef"
+                font-size="8"
+                font-weight="800">
+                확인
+              </text>
+            </g>
+
+            <!-- 계산기 -->
+
+            <g transform="rotate(5 384 321)" filter="url(#softShadow)">
+              <rect
+                x="337" y="278" width="86" height="104"
+                rx="11" fill="#243d64"/>
+
+              <rect
+                x="347" y="289" width="66" height="22"
+                rx="4" fill="#d9edff"/>
+
+              <text
+                x="405" y="305"
+                text-anchor="end"
+                fill="#155eef"
+                font-size="13"
+                font-weight="900">
+                12,450
+              </text>
+
+              <g fill="#edf3ff">
+                <rect x="348" y="319" width="14" height="13" rx="3"/>
+                <rect x="367" y="319" width="14" height="13" rx="3"/>
+                <rect x="386" y="319" width="14" height="13" rx="3"/>
+                <rect x="405" y="319" width="8" height="13" rx="3"/>
+
+                <rect x="348" y="338" width="14" height="13" rx="3"/>
+                <rect x="367" y="338" width="14" height="13" rx="3"/>
+                <rect x="386" y="338" width="14" height="13" rx="3"/>
+                <rect x="405" y="338" width="8" height="13" rx="3"/>
+
+                <rect x="348" y="357" width="14" height="13" rx="3"/>
+                <rect x="367" y="357" width="14" height="13" rx="3"/>
+                <rect x="386" y="357" width="14" height="13" rx="3"/>
+                <rect x="405" y="357" width="8" height="13" rx="3"/>
+              </g>
+            </g>
+
+            <!-- 원화 표시와 펜 -->
+
+            <g filter="url(#softShadow)">
+              <circle
+                cx="461" cy="315" r="25"
+                fill="#fff"
+                stroke="#b9cdf0"
+                stroke-width="3"/>
+
+              <text
+                x="461" y="322"
+                text-anchor="middle"
+                fill="#155eef"
+                font-size="22"
+                font-weight="900">
+                ₩
+              </text>
+
+              <path
+                d="M454 363L486 329L493 336L461 369L451 372Z"
+                fill="#155eef"/>
+
+              <path
+                d="M486 329L493 336"
+                stroke="#dbe7ff"
+                stroke-width="3"/>
+            </g>
+
+            <!-- 화분 -->
+
+            <g>
+              <path
+                d="M555 248Q548 224 562 212Q576 227 565 248
+                   M561 251Q574 225 591 231Q590 249 561 251
+                   M558 251Q535 234 539 220Q557 224 558 251"
+                fill="#5d9c83"/>
+
+              <path
+                d="M544 250H582L576 278H550Z"
+                fill="#7da9e8"/>
+
+              <path
+                d="M549 257H578"
+                stroke="#dce8ff"
+                stroke-width="3"/>
+            </g>
+
+          </svg>
+
+          <p class="scene-caption">
+            <strong>세무 업무의 하루</strong> —
+            컴퓨터 속 신고 자료와 계산기, 거래처 서류철,
+            세금 신고서가 한자리에 모인 실무 공간을 표현했습니다.
+          </p>
+
+          <div class="scene-motion-controls">
+            <button
+              class="motion-toggle"
+              id="motionToggle"
+              type="button"
+              aria-pressed="false"
+              aria-controls="taxOfficeScene">
+
+              <span aria-hidden="true">Ⅱ</span>
+              움직임 멈춤
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 활동 -->
+
+  <section class="alt" id="activities">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">PRACTICAL EXPERIENCE</div>
+        <h2 class="section-title">세무사 사무소 실무 보조 활동</h2>
+        <p class="section-desc">
+          성인 이후 매 방학 1개월 동안 세무사 사무소에서
+          세금 신고 관련 업무를 보조하며 실무의 기본을 익혔습니다.
+        </p>
+      </div>
+
+      <div class="activity-grid">
+
+        <article class="activity-card">
+          <div class="activity-number">ACTIVITY 01</div>
+          <h3>신고 자료 수집 및 분류</h3>
+          <p>
+            신고에 필요한 고객 제출 자료를 항목별로 정리하고,
+            누락 여부를 확인해 담당자의 검토가 원활하게
+            이루어지도록 보조했습니다.
+          </p>
+          <button class="detail-btn" data-detail="documents">
+            상세 보기 →
+          </button>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-number">ACTIVITY 02</div>
+          <h3>증빙 서류 확인 보조</h3>
+          <p>
+            카드 매출·매입 자료, 세금계산서, 현금영수증 등
+            증빙 자료를 구분하고 기초적인 항목 대조 및
+            정리 업무를 수행했습니다.
+          </p>
+          <button class="detail-btn" data-detail="evidence">
+            상세 보기 →
+          </button>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-number">ACTIVITY 03</div>
+          <h3>부가가치세 신고 업무 지원</h3>
+          <p>
+            부가가치세 신고 기간에 매출·매입 관련 자료를 정리하고,
+            신고 업무가 진행되는 절차와 자료 검토 과정을 익혔습니다.
+          </p>
+          <button class="detail-btn" data-detail="vat">
+            상세 보기 →
+          </button>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-number">ACTIVITY 04</div>
+          <h3>종합소득세 신고 업무 지원</h3>
+          <p>
+            종합소득세 신고 관련 기초 자료를 분류하고,
+            담당자의 지시에 따라 입력 전 자료 준비와
+            서류 정리를 보조했습니다.
+          </p>
+          <button class="detail-btn" data-detail="income">
+            상세 보기 →
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 활동 기간 -->
+
+  <section id="experience">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">EXPERIENCE PERIOD</div>
+        <h2 class="section-title">매 방학, 한 달의 실무 경험</h2>
+        <p class="section-desc">
+          성인이 된 이후 각 학기 방학 기간에 약 1개월씩
+          세무사 사무소에서 신고 업무를 보조했습니다.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <strong>여름방학 · 약 1개월</strong>
+          <p>
+            세무 신고 자료 정리와 증빙 서류 분류 등
+            기본적인 사무 업무를 경험했습니다.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <strong>겨울방학 · 약 1개월</strong>
+          <p>
+            신고 시즌의 업무 흐름을 익히고 자료 확인 및
+            정리 업무의 정확성을 높였습니다.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <strong>이후 매 방학 · 약 1개월</strong>
+          <p>
+            반복적인 실무 경험을 통해 세무 업무에 대한 이해를 넓히고,
+            전공에서 배운 내용을 실제 사례와 연결했습니다.
+          </p>
+        </div>
+
+      </div>
+
+      <p style="margin:22px 0 0;color:#7b8799;font-size:.82rem;">
+        ※ 활동 내용은 포트폴리오용 예시 구성입니다.
+        실제 수행한 업무와 기간에 맞게 수정해 사용해 주세요.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- 강점 -->
+
+  <section class="alt">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">MY STRENGTHS</div>
+        <h2 class="section-title">업무에 임하는 세 가지 기준</h2>
+      </div>
+
+      <div class="values">
+
+        <article class="value-card">
+          <div class="value-icon">01</div>
+          <h3>정확한 확인</h3>
+          <p>
+            숫자와 증빙을 한 번 더 확인하고,
+            작은 차이도 그냥 지나치지 않겠습니다.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-icon">02</div>
+          <h3>책임 있는 태도</h3>
+          <p>
+            맡은 업무의 마감과 절차를 지키고,
+            진행 상황을 명확하게 공유하겠습니다.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-icon">03</div>
+          <h3>지속적인 성장</h3>
+          <p>
+            실무에서 배운 점을 전공 공부와 연결해
+            세법 및 회계 지식을 꾸준히 발전시키겠습니다.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 연락처 -->
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-panel">
+        <div>
+          <div class="section-kicker" style="color:#dce8ff;">
+            CONTACT
+          </div>
+
+          <h2>함께 성장할 기회를 기다립니다.</h2>
+
+          <p>
+            궁금한 점이나 협업 제안이 있다면 편하게 연락해 주세요.
+          </p>
+
+          <p style="margin-top:12px;color:white;font-weight:750;">
+            hyeongseak1854@naver.com
+          </p>
+        </div>
+
+        <a class="btn" href="mailto:hyeongseak1854@naver.com">
+          이메일 보내기 ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 원형석. Accounting & Tax Portfolio.
+  </div>
+</footer>
+
+<!-- 활동 상세 모달 -->
+
+<div
+  class="modal-backdrop"
+  id="detailModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle">
+
+  <div class="modal">
+
+    <div class="modal-top">
+      <div>
+        <div class="section-kicker">ACTIVITY DETAILS</div>
+        <h3 id="modalTitle">활동 상세</h3>
+      </div>
+
+      <button
+        class="close-modal"
+        id="closeModal"
+        aria-label="상세 보기 닫기">
+        닫기 ✕
+      </button>
+    </div>
+
+    <div id="modalContent"></div>
+
+  </div>
+</div>
+
+<script>
+  /* 모바일 메뉴 */
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+    menuToggle.textContent = isOpen
+      ? '닫기 ✕'
+      : '메뉴 ☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '메뉴 ☰';
+    });
+  });
+
+
+  /* 활동 상세 보기 */
+
+  const detailContent = {
+    documents: {
+      title: '신고 자료 수집 및 분류',
+      body: `
+        <p>
+          고객이 제출한 자료를 신고 유형과 항목에 맞게 분류하고,
+          담당자가 검토하기 쉽도록 정리하는 업무를 보조했습니다.
+        </p>
+        <ul>
+          <li>고객별 제출 자료 구분 및 파일 정리</li>
+          <li>필요 서류 제출 여부와 누락 항목 1차 확인</li>
+          <li>추가 확인이 필요한 사항을 담당자에게 전달</li>
+        </ul>
+      `
+    },
+
+    evidence: {
+      title: '증빙 서류 확인 보조',
+      body: `
+        <p>
+          세무 신고의 기초가 되는 증빙 자료를 종류별로 구분하고,
+          자료 간 기본 항목을 대조하는 과정을 경험했습니다.
+        </p>
+        <ul>
+          <li>세금계산서·카드 매출 및 매입 자료 분류</li>
+          <li>현금영수증 등 증빙 자료 정리</li>
+          <li>자료의 날짜·금액 등 기초 항목 확인 보조</li>
+        </ul>
+      `
+    },
+
+    vat: {
+      title: '부가가치세 신고 업무 지원',
+      body: `
+        <p>
+          부가가치세 신고 기간에 매출·매입 자료를 준비하고
+          신고 업무가 진행되는 순서를 익혔습니다.
+          신고 판단과 최종 제출은 담당 세무 전문가의
+          검토 아래 이루어지는 업무를 보조했습니다.
+        </p>
+        <ul>
+          <li>매출·매입 관련 자료 취합 및 정리</li>
+          <li>전자세금계산서 등 증빙 내역 분류</li>
+          <li>신고 전 자료 검토를 위한 기초 업무 지원</li>
+        </ul>
+      `
+    },
+
+    income: {
+      title: '종합소득세 신고 업무 지원',
+      body: `
+        <p>
+          종합소득세 신고에 필요한 기초 자료를 정리하며
+          소득 자료와 증빙이 신고 과정에서
+          어떻게 활용되는지 이해했습니다.
+        </p>
+        <ul>
+          <li>신고 대상별 기초 자료 분류</li>
+          <li>필요 증빙 및 제출 서류 정리</li>
+          <li>담당자의 요청에 따른 자료 입력 전 준비 업무</li>
+        </ul>
+      `
+    }
+  };
+
+  const modal = document.getElementById('detailModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const closeModal = document.getElementById('closeModal');
+
+  document.querySelectorAll('[data-detail]').forEach(button => {
+    button.addEventListener('click', () => {
+      const detail = detailContent[button.dataset.detail];
+
+      if (!detail) return;
+
+      modalTitle.textContent = detail.title;
+      modalContent.innerHTML = detail.body;
+      modal.classList.add('open');
+      closeModal.focus();
+    });
+  });
+
+  function hideModal() {
+    modal.classList.remove('open');
+  }
+
+  closeModal.addEventListener('click', hideModal);
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) hideModal();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (
+      event.key === 'Escape' &&
+      modal.classList.contains('open')
+    ) {
+      hideModal();
+    }
+  });
+
+
+  /* 세무사 사무실 일러스트 움직임 제어 */
+
+  (() => {
+
+    const scene = document.getElementById('taxOfficeScene');
+    const toggle = document.getElementById('motionToggle');
+
+    if (!scene || !toggle) return;
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    const finePointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    );
+
+    let rafId = null;
+    let previousTime = null;
+    let elapsed = 0;
+
+    let pausedByUser = false;
+    let pageVisible = !document.hidden;
+
+    const current = {
+      x: 0,
+      y: 0,
+      tilt: 0,
+      floatY: 0,
+      scrollY: 0
+    };
+
+    const target = {
+      x: 0,
+      y: 0,
+      tilt: 0,
+      scrollY: 0
+    };
+
+    /* 값 제한 */
+
+    const clamp = (value, min, max) =>
+      Math.min(max, Math.max(min, value));
+
+    /* 부드러운 보간 */
+
+    const ease = (from, to, amount) =>
+      from + (to - from) * amount;
+
+
+    /* 버튼 상태 업데이트 */
+
+    function updateButton() {
+
+      if (reduceMotion.matches) {
+
+        toggle.innerHTML =
+          '<span aria-hidden="true">Ⅱ</span> 기기 설정으로 정지';
+
+        toggle.setAttribute('aria-pressed', 'true');
+        toggle.disabled = true;
+
+        toggle.title =
+          '기기의 움직임 줄이기 설정이 켜져 있어 애니메이션이 비활성화됩니다.';
+
+      } else {
+
+        toggle.disabled = false;
+        toggle.title = '';
+
+        toggle.innerHTML = pausedByUser
+          ? '<span aria-hidden="true">▶</span> 움직임 재생'
+          : '<span aria-hidden="true">Ⅱ</span> 움직임 멈춤';
+
+        toggle.setAttribute(
+          'aria-pressed',
+          String(pausedByUser)
+        );
+      }
+    }
+
+
+    /* CSS 변수에 움직임 적용 */
+
+    function render() {
+
+      scene.style.setProperty(
+        '--pointer-x',
+        current.x.toFixed(2) + 'px'
+      );
+
+      scene.style.setProperty(
+        '--pointer-y',
+        current.y.toFixed(2) + 'px'
+      );
+
+      scene.style.setProperty(
+        '--tilt',
+        current.tilt.toFixed(2) + 'deg'
+      );
+
+      scene.style.setProperty(
+        '--float-y',
+        current.floatY.toFixed(2) + 'px'
+      );
+
+      scene.style.setProperty(
+        '--scroll-y',
+        current.scrollY.toFixed(2) + 'px'
+      );
+    }
+
+
+    /* 애니메이션 실행 조건 */
+
+    function shouldRun() {
+      return (
+        !pausedByUser &&
+        !reduceMotion.matches &&
+        pageVisible
+      );
+    }
+
+
+    /* 애니메이션 정지 */
+
+    function stopLoop() {
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+
+      rafId = null;
+      previousTime = null;
+    }
+
+
+    /* requestAnimationFrame 애니메이션 */
+
+    function animate(timestamp) {
+
+      if (!shouldRun()) {
+        stopLoop();
+        return;
+      }
+
+      if (previousTime !== null) {
+
+        const delta = Math.min(
+          timestamp - previousTime,
+          50
+        );
+
+        elapsed += delta;
+      }
+
+      previousTime = timestamp;
+
+
+      /* 약 7초 주기의 위아래 5px 부유 */
+
+      const phase =
+        (elapsed / 7000) * Math.PI * 2;
+
+      current.floatY =
+        Math.sin(phase) * 5;
+
+
+      /* 위치와 기울기 부드럽게 보간 */
+
+      const smoothing =
+        1 - Math.exp(
+          -Math.min(
+            timestamp - (animate.lastTick || timestamp),
+            50
+          ) / 180
+        );
+
+      animate.lastTick = timestamp;
+
+      current.x = ease(
+        current.x,
+        target.x,
+        smoothing
+      );
+
+      current.y = ease(
+        current.y,
+        target.y,
+        smoothing
+      );
+
+      current.tilt = ease(
+        current.tilt,
+        target.tilt,
+        smoothing
+      );
+
+      current.scrollY = ease(
+        current.scrollY,
+        target.scrollY,
+        smoothing
+      );
+
+      render();
+
+      rafId = requestAnimationFrame(animate);
+    }
+
+
+    /* 애니메이션 시작 */
+
+    function startLoop() {
+
+      if (shouldRun() && rafId === null) {
+
+        previousTime = null;
+        animate.lastTick = null;
+
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+
+
+    /* 스크롤에 따른 이동 */
+
+    function updateScrollTarget() {
+
+      // 페이지 스크롤에 따라 위쪽으로 최대 20px 이동
+
+      target.scrollY = -Math.min(
+        20,
+        window.scrollY * 0.05
+      );
+    }
+
+
+    /* PC 마우스 추적 */
+
+    if (finePointer.matches) {
+
+      scene.addEventListener('pointermove', event => {
+
+        // 터치 이벤트는 무시
+
+        if (event.pointerType === 'touch') return;
+
+        const rect = scene.getBoundingClientRect();
+
+        const nx = clamp(
+          (event.clientX - rect.left) / rect.width * 2 - 1,
+          -1,
+          1
+        );
+
+        const ny = clamp(
+          (event.clientY - rect.top) / rect.height * 2 - 1,
+          -1,
+          1
+        );
+
+        // 마우스를 따라 최대 5px 이동
+
+        target.x = nx * 5;
+        target.y = ny * 5;
+
+        // 기울기 최대 4도
+
+        target.tilt = nx * 4;
+      });
+
+
+      // 마우스가 영역을 벗어나면 원위치
+
+      scene.addEventListener('pointerleave', () => {
+
+        target.x = 0;
+        target.y = 0;
+        target.tilt = 0;
+
+      });
+    }
+
+
+    /* 스크롤 이벤트 */
+
+    window.addEventListener(
+      'scroll',
+      updateScrollTarget,
+      { passive: true }
+    );
+
+    updateScrollTarget();
+
+
+    /* 움직임 멈춤 / 재생 버튼 */
+
+    toggle.addEventListener('click', () => {
+
+      if (reduceMotion.matches) return;
+
+      pausedByUser = !pausedByUser;
+
+      updateButton();
+
+      if (pausedByUser) {
+
+        stopLoop();
+
+      } else {
+
+        startLoop();
+
+      }
+    });
+
+
+    /* 숨겨진 탭에서는 애니메이션 정지 */
+
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+
+        pageVisible = !document.hidden;
+
+        if (pageVisible) {
+
+          startLoop();
+
+        } else {
+
+          stopLoop();
+
+        }
+      }
+    );
+
+
+    /* 움직임 줄이기 설정 변경 대응 */
+
+    const handleMotionPreference = () => {
+
+      if (reduceMotion.matches) {
+
+        stopLoop();
+
+        current.x = 0;
+        current.y = 0;
+        current.tilt = 0;
+        current.floatY = 0;
+        current.scrollY = 0;
+
+        target.x = 0;
+        target.y = 0;
+        target.tilt = 0;
+        target.scrollY = 0;
+
+        render();
+
+      } else {
+
+        startLoop();
+
+      }
+
+      updateButton();
+    };
+
+
+    /* 브라우저별 이벤트 지원 */
+
+    if (typeof reduceMotion.addEventListener === 'function') {
+
+      reduceMotion.addEventListener(
+        'change',
+        handleMotionPreference
+      );
+
+    } else if (typeof reduceMotion.addListener === 'function') {
+
+      reduceMotion.addListener(
+        handleMotionPreference
+      );
+    }
+
+
+    /* 최초 상태 */
+
+    updateButton();
+    render();
+    startLoop();
+
+  })();
+
+</script>
+
+</body>
+</html>
